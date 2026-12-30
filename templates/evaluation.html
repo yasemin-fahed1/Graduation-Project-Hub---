@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ tr("Project Evaluation") }}{% endblock %}
+{% block crumb %}{{ tr("Project Evaluation") }}{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">{{ tr("ACADEMIC ASSESSMENT") }}</div><h1>{{ tr("Project Evaluation") }}</h1><p>{{ tr("Assess each project using four criteria. The final score is calculated out of 100.") }}</p></div></div>
+{% if language=='ar' %}<div class="assessment-layout">{% endif %}<section class="panel"><div class="panel-heading"><div><h2>{{ tr("Add project evaluation") }}</h2><p>{{ tr("Each criterion is worth 25 points.") }}</p></div></div>
+{% if projects %}<form method="post" class="form"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><label>{{ tr("Project") }}<select name="project_id" required>{% for p in projects %}<option value="{{ p.id }}">{{ tr(p.title) }}</option>{% endfor %}</select></label><div class="form-grid">
+<label>{{ tr("Idea quality (out of 25)") }}<input type="number" name="idea_quality" min="0" max="25" step="0.5" required></label>
+<label>{{ tr("Design (out of 25)") }}<input type="number" name="design_quality" min="0" max="25" step="0.5" required></label>
+<label>{{ tr("Programming (out of 25)") }}<input type="number" name="programming_quality" min="0" max="25" step="0.5" required></label>
+<label>{{ tr("Innovation (out of 25)") }}<input type="number" name="innovation" min="0" max="25" step="0.5" required></label></div>
+<label>{{ tr("Doctor notes") }}<textarea name="notes" rows="3"></textarea></label><button class="button primary">{{ tr("Save evaluation") }}</button></form>{% else %}<div class="empty">{{ tr("There are no projects to evaluate yet.") }}</div>{% endif %}</section>
+<section class="panel"><div class="panel-heading"><div><h2>{{ tr("Evaluation results") }}</h2><p>{{ tr("Final scores for submitted evaluations.") }}</p></div></div><div class="table-wrap"><table><thead><tr><th>{{ tr("PROJECT") }}</th><th>{{ tr("IDEA") }}</th><th>{{ tr("DESIGN") }}</th><th>{{ tr("PROGRAMMING") }}</th><th>{{ tr("INNOVATION") }}</th><th>{{ tr("TOTAL") }}</th><th>{{ tr("EVALUATOR") }}</th></tr></thead><tbody>{% for r in ratings %}<tr><td><b>{{ tr(r.project_title) }}</b>{% if r.notes %}<small class="subline">{{ r.notes }}</small>{% endif %}</td><td>{{ r.idea_quality }}/25</td><td>{{ r.design_quality }}/25</td><td>{{ r.programming_quality }}/25</td><td>{{ r.innovation }}/25</td><td><b>{{ r.total_score }}/100</b></td><td>{{ r.evaluator }}</td></tr>{% else %}<tr><td colspan="7" class="empty">{{ tr("No evaluations yet.") }}</td></tr>{% endfor %}</tbody></table></div></section>
+{% if language=='ar' %}</div>{% endif %}
+{% endblock %}

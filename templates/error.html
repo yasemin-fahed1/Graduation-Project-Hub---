@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block title %}{{ code }} {{ tr("· Project Hub") }}{% endblock %}{% block content %}<section class="panel error-panel"><div class="eyebrow">{{ tr("ERROR") }} {{ code }}</div><h1>{{ tr(message) }}</h1><a class="button primary" href="{{ url_for('dashboard') }}">{{ tr("Back to dashboard") }}</a></section>{% endblock %}

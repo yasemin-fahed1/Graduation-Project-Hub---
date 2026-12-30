@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}{{ tr("Welcome") }} · Graduation Project Hub{% endblock %}
+{% block content %}
+{% set ar = language=='ar' %}
+<nav class="landing-nav" aria-label="{{ tr("Page sections") }}">
+  <a href="#roles">{{ tr("Account types") }}</a>
+  <a href="#features">{{ tr("Features") }}</a>
+  <a href="#journey">{{ tr("How it works") }}</a>
+  <a href="#statistics">{{ tr("Statistics") }}</a>
+  <a class="landing-nav-login" href="{{ url_for('login') }}">{{ tr("Sign in") }}</a>
+</nav>
+<section class="promo-hero" aria-labelledby="hero-title">
+  <div class="promo-copy">
+    <div class="landing-kicker"><span></span>{{ tr("ACADEMIC PROJECT WORKSPACE") }}</div>
+    <h1 id="hero-title">{{ tr("Every graduation project.") }}<br><em>{{ tr("One organized space.") }}</em></h1><p>{{ tr("Plan ideas, coordinate supervisors, manage tasks and files, and follow progress from proposal to final evaluation.") }}</p>
+    <div class="promo-actions">
+      <a class="lp-button primary" href="#features">{{ tr("Explore the platform") }} <span aria-hidden="true">{{ '←' if ar else '→' }}</span></a>
+      <a class="lp-button secondary" href="{{ url_for('login') }}">{{ tr("Sign in to workspace →") }}</a>
+    </div>
+    <a class="register-link" href="{{ url_for('register') }}">{{ tr("Create student account") }}</a>
+  </div>
+  <div class="promo-media">
+    <div class="video-frame">
+      <video id="promoVideo" autoplay loop muted playsinline preload="auto"
+             poster="{{ url_for('static',filename='video/graduation-promo-poster.jpg') }}"
+             aria-label="{{ tr("Introducing Graduation Project Hub") }}">
+        <source src="{{ url_for('static',filename='video/graduation-promo.mp4') }}" type="video/mp4">
+        {{ tr("Your browser does not support video.") }}
+      </video>
+      <button type="button" class="video-toggle" id="promoToggle" aria-label="{{ tr("Pause video") }}"><span aria-hidden="true">❚❚</span><span class="video-label">{{ tr("Pause") }}</span></button>
+    </div>
+    <div class="video-caption"><span class="live-dot"></span>{{ tr("See the workspace in action") }}</div>
+  </div>
+</section>
+<div class="role-grid legacy-overview" aria-label="{{ tr('Workspace overview') }}">
+  <article class="lp-card"><span class="landing-kicker">{{ tr("01 \u00b7 IDEAS") }}</span><h3>{{ tr("Propose") }}</h3><p>{{ tr("Submit ideas and follow supervisor decisions.") }}</p></article>
+  <article class="lp-card"><span class="landing-kicker">{{ tr("02 \u00b7 EXECUTION") }}</span><h3>{{ tr("Organize") }}</h3><p>{{ tr("Tasks, milestones, files and discussions.") }}</p></article>
+  <article class="lp-card"><span class="landing-kicker">{{ tr("03 \u00b7 INSIGHTS") }}</span><h3>{{ tr("Improve") }}</h3><p>{{ tr("Offline idea guidance and similarity screening.") }}</p></article>
+</div>
+{% set roles = [('◉', 'Student', ['Manage graduation projects', 'Track tasks', 'Upload project files', 'Receive supervisor feedback', 'Track evaluation and progress']), ('◇', 'Doctor', ['Review software projects', 'Monitor student progress', 'Write feedback', 'Evaluate projects']), ('▦', 'Admin', ['Manage user accounts', 'Manage projects', 'Monitor statistics', 'Oversee the system'])] %}
+<section class="lp-section" id="roles">
+  <div class="lp-heading"><h2>{{ tr("A workspace for every role") }}</h2><p>{{ tr("Tools tailored to each member of the academic workflow.") }}</p></div>
+  <div class="role-grid">
+    {% for symbol,en_title,en_items in roles %}
+    <article class="lp-card role-card"><span class="lp-icon" aria-hidden="true">{{ symbol }}</span><h3>{{ tr(en_title) }}</h3>
+      <ul>{% for item in en_items %}<li>{{ tr(item) }}</li>{% endfor %}</ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% set features = [('▦', 'Project management'), ('▧', 'Data Entry Center'), ('✧', 'Idea review'), ('☷', 'Task management'), ('◷', 'Timeline'), ('▤', 'Feedback'), ('⇧', 'Project files'), ('◌', 'Discussion room'), ('★', 'Project evaluation'), ('⌕', 'Similarity check'), ('▥', 'Analytics'), ('♜', 'Leaderboard'), ('♡', 'Favorites'), ('♧', 'Notifications'), ('✦', 'Idea guide')] %}
+<section class="lp-section feature-section" id="features">
+  <div class="lp-heading"><h2>{{ tr("Everything in one workspace") }}</h2><p>{{ tr("Connected tools across the academic project lifecycle, available according to your role.") }}</p></div>
+  <div class="feature-grid">{% for symbol,en_title in features %}<article class="lp-card feature-card"><span class="lp-icon" aria-hidden="true">{{ symbol }}</span><h3>{{ tr(en_title) }}</h3></article>{% endfor %}</div>
+</section>
+<section class="lp-section" id="journey">
+  <div class="lp-heading"><h2>{{ tr("How the platform works") }}</h2><p>{{ tr("Four stages from proposal to evaluation.") }}</p></div>
+  <ol class="journey-grid">
+    {% set stages = [('Submit a project idea', 'Define the problem and proposed solution.'), ('Work on the project and upload files', 'Organize tasks, documents and milestones.'), ('Supervisor review and feedback', 'Follow supervisor feedback and decisions.'), ('Refine the project and complete evaluation', 'Improve the project and finalize assessment.')] %}
+    {% for e,ed in stages %}<li class="journey-step"><span class="step-number">{{ loop.index }}</span><h3>{{ tr(e) }}</h3><p>{{ tr(ed) }}</p></li>{% endfor %}
+  </ol>
+</section>
+<section class="lp-section statistics-section" id="statistics">
+  <div class="lp-heading"><h2>{{ tr("The platform in numbers") }}</h2><p>{{ tr("Live statistics from the database.") }}</p></div>
+  <div class="landing-stat-grid">
+    {% for key, title_ar,title_en in [('projects','المشاريع','Projects'),('students','الطلاب','Students'),('doctors','الدكاترة','Doctors'),('completed','المشاريع المكتملة','Completed projects')] %}
+      <article class="landing-stat"><strong data-stat="{{ key }}">{{ stats[key] }}</strong><span>{{ tr(title_en) }}</span></article>
+    {% endfor %}
+  </div>
+</section>
+<section class="lp-cta"><div><h2>{{ tr("Start your academic journey") }}</h2><p>{{ tr("Sign in to your workspace or create an account.") }}</p></div><a class="lp-button primary" href="{{ url_for('register') }}">{{ tr("Create account") }}</a></section>
+<footer class="landing-footer">
+  <div class="foot-brand"><img src="{{ url_for('static',filename='img/project-hub-logo.png') }}" alt="" width="50" height="50"><div><strong>{{ tr("Graduation Project Hub") }}</strong><p>{{ tr("Graduation project management platform.") }}</p></div></div>
+  <nav aria-label="{{ tr("Footer links") }}"><a href="#roles">{{ tr("Roles") }}</a><a href="#features">{{ tr("Features") }}</a><a href="#journey">{{ tr("Project journey") }}</a><a href="{{ url_for('login') }}">{{ tr("Sign in") }}</a></nav>
+</footer>
+{% endblock %}

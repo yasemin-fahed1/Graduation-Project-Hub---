@@ -1,0 +1,103 @@
+/* Arabic-only presentation layer. The original LTR sheet is never modified. */
+@font-face{font-family:Hub Arabic;src:url('../fonts/NotoSansArabic-Regular.ttf') format('truetype');font-style:normal;font-weight:400 600;font-display:swap}
+@font-face{font-family:Hub Arabic;src:url('../fonts/NotoSansArabic-Bold.ttf') format('truetype');font-style:normal;font-weight:700 900;font-display:swap}
+html[lang="ar"]{--ar-bg:#f5f2ec;--ar-card:#fff;--ar-sub:#f9f6f0;--ar-text:#34302a;--ar-muted:#6d665c;--ar-border:#e4dccf;--ar-accent:#98723c;--ar-soft:#f1e8d8;--ar-green:#357357;--ar-danger:#a63e42;color-scheme:light}
+html[lang="ar"][data-theme="dark"]{--ar-bg:#25221e;--ar-card:#322e28;--ar-sub:#3b352d;--ar-text:#f2eade;--ar-muted:#c6bcad;--ar-border:#53483a;--ar-accent:#dfbc84;--ar-soft:#493b2b;--ar-green:#9cdbb5;--ar-danger:#ffb6b5;color-scheme:dark}
+html[lang="ar"]{--text:var(--ar-text);--muted:var(--ar-muted);--border:var(--ar-border);--gold:var(--ar-accent);--purple:var(--ar-accent);--panel:var(--ar-card)}
+html[lang="ar"] body{font-family:'Hub Arabic',Tahoma,Arial,sans-serif;background:var(--ar-bg);color:var(--ar-text);line-height:1.75}
+html[lang="ar"] :is(h1,h2,h3,h4,.stat-card>strong,.brand,.button,.theme-toggle,.language-toggle,.form input,.form select,.form textarea,.inline-form input,.inline-form select,.review-form input,.review-form select,.status-form select,.chat-compose textarea){font-family:'Hub Arabic',Tahoma,Arial,sans-serif;letter-spacing:0}
+html[lang="ar"] .sidebar{background:var(--ar-card);border-inline-end:1px solid var(--ar-border);border-inline-start:0;box-shadow:-10px 0 30px #49310c08;padding:21px 14px;min-width:0}
+html[lang="ar"] .brand{gap:9px;padding-inline:5px;color:var(--ar-text);font-size:12px;line-height:1.6}
+html[lang="ar"] .brand b{color:var(--ar-accent);display:block;letter-spacing:0;overflow-wrap:anywhere}
+html[lang="ar"] .brand small{font:400 10px 'Hub Arabic',Tahoma,Arial,sans-serif;color:var(--ar-muted);letter-spacing:0}
+html[lang="ar"] .nav-label,html[lang="ar"] .eyebrow{color:var(--ar-accent);letter-spacing:0;font-weight:700;font-size:12px}
+html[lang="ar"] .nav-link{display:flex;align-items:center;gap:7px;line-height:1.45;color:var(--ar-muted);font-size:13px;padding:10px 11px}
+html[lang="ar"] .nav-link span{width:24px;flex-shrink:0;text-align:center;margin:0;color:var(--ar-accent)}
+html[lang="ar"] .nav-link:hover,html[lang="ar"] .nav-link.active{background:var(--ar-soft);border-color:var(--ar-border);color:var(--ar-text);box-shadow:inset -3px 0 var(--ar-accent)}
+html[lang="ar"] .nav-count{float:none;margin-inline-start:auto;background:var(--ar-accent);color:var(--ar-card)}
+html[lang="ar"] .sidebar-bottom{border-color:var(--ar-border);color:var(--ar-text)}
+html[lang="ar"] .sidebar-bottom small{color:var(--ar-muted)}
+html[lang="ar"] .logout{color:var(--ar-accent);margin-inline-start:auto;margin-inline-end:0}
+html[lang="ar"] .mobile-logout{display:none}
+html[lang="ar"] .topbar{background:var(--ar-card);color:var(--ar-muted);border-color:var(--ar-border);padding-inline:26px;gap:10px}
+html[lang="ar"] .crumb,html[lang="ar"] .top-brand{color:var(--ar-text)}
+html[lang="ar"] .page{max-width:1450px;padding:30px 28px}
+html[lang="ar"] .page-heading{gap:16px;margin-bottom:24px}
+html[lang="ar"] .page-heading h1{font-size:clamp(23px,3vw,31px);color:var(--ar-text);line-height:1.6;margin:4px 0}
+html[lang="ar"] .page-heading p,html[lang="ar"] .panel-heading p{color:var(--ar-muted);font-size:13px;line-height:1.8}
+html[lang="ar"] :is(.panel,.stat-card,.idea-card,.feedback-card,.analytics-card,.auth-card,.chat-message){background:var(--ar-card)!important;border:1px solid var(--ar-border)!important;border-radius:16px;box-shadow:0 6px 18px #3a2a1709!important;color:var(--ar-text);backdrop-filter:none}
+html[lang="ar"] .panel{padding:21px;margin-bottom:18px;min-width:0}
+html[lang="ar"] .panel:hover{border-color:var(--ar-border)}
+html[lang="ar"] .panel h2,html[lang="ar"] .panel-heading h2{color:var(--ar-text);font-size:17px;font-weight:700;margin:0 0 6px}
+html[lang="ar"] .stat-card:after{display:none}
+html[lang="ar"] .stat-card{padding:18px}
+html[lang="ar"] .stat-top{color:var(--ar-muted);font-size:12px}
+html[lang="ar"] .stat-card>strong{font-size:29px;line-height:1.45;color:var(--ar-text);margin:7px 0}
+html[lang="ar"] .stat-card>small{font-size:11px;color:var(--ar-muted)}
+html[lang="ar"] :is(.button,.theme-toggle,.language-toggle){border-radius:10px;color:var(--ar-text);background:var(--ar-card);border-color:var(--ar-border);font-size:12px;font-weight:700}
+html[lang="ar"] .button.primary{background:#a58049;color:white;border:1px solid #a58049;box-shadow:0 4px 12px #9c753323}
+html[lang="ar"] .button:hover{filter:none;box-shadow:0 3px 12px #8d6a3020;border-color:var(--ar-accent)}
+html[lang="ar"] :is(.form label,.inline-form label){font-size:13px;color:var(--ar-text);min-width:0}
+html[lang="ar"] :is(.form input,.form select,.form textarea,.inline-form input,.inline-form select,.review-form select,.review-form input,.status-form select,.chat-compose textarea,.archive-search input,.archive-search select){background:var(--ar-sub);color:var(--ar-text);border:1px solid var(--ar-border);border-radius:9px;font-size:13px;padding:10px 12px;max-width:100%;min-width:0}
+html[lang="ar"] input::placeholder,html[lang="ar"] textarea::placeholder{color:var(--ar-muted);opacity:.85}
+html[lang="ar"] :is(input,textarea,select,button,a):focus-visible{outline:2px solid var(--ar-accent);outline-offset:2px}
+html[lang="ar"] :is(input[type=email],input[type=password],input[type=number],input[type=date],input[name=university_id],input[name=student_university_id_manual],input[name=academic_year],input[name=technology],code,pre){direction:ltr;text-align:start}
+html[lang="ar"] :is(.text-link,.auth-switch a,.feedback-project,.timeline-date,.analytics-head b,.logout,.tip-banner>a){color:var(--ar-accent);font-weight:700}
+html[lang="ar"] table{text-align:start}
+html[lang="ar"] th{background:var(--ar-sub);color:var(--ar-muted);letter-spacing:0;font-size:12px;font-weight:700}
+html[lang="ar"] td{color:var(--ar-text);font-size:12px;vertical-align:top}
+html[lang="ar"] :is(td,th,.task-row,.notification-row){border-color:var(--ar-border)}
+html[lang="ar"] td b,html[lang="ar"] td strong{color:var(--ar-text)}
+html[lang="ar"] :is(.subline,.empty,.task-info small,.task-status,.idea-meta,.idea-card-top small,.timeline-content p,.feedback-top small,.notification-row small,.chat-message small,.field-hint,.muted,.analytics-meta,.video-caption){color:var(--ar-muted);font-size:12px;letter-spacing:0}
+html[lang="ar"] :is(.idea-card>p,.feedback-body p,.chat-message p,.notification-row p,.assistant-answer,.task-info strong,.chat-message>div,.analytics-head h3,.match-row,.timeline-content h3){color:var(--ar-text);font-size:13px;overflow-wrap:anywhere}
+html[lang="ar"] .idea-card{margin-top:12px}
+html[lang="ar"] .pill,html[lang="ar"] .count-badge{background:var(--ar-soft);color:var(--ar-accent);font-size:11px}
+html[lang="ar"] .pill.rejected{background:#f9e1e0;color:#9c3030}
+html[lang="ar"] .pill.approved,html[lang="ar"] .pill.done{color:#245e41!important}
+html[lang="ar"] .feedback-avatar,html[lang="ar"] .profile-avatar,html[lang="ar"] .top-avatar{background:var(--ar-soft);color:var(--ar-accent)}
+html[lang="ar"] .tip-banner{background:var(--ar-soft);border-color:var(--ar-border);color:var(--ar-text)}
+html[lang="ar"] .tip-banner p,html[lang="ar"] footer{color:var(--ar-muted);letter-spacing:0}
+html[lang="ar"] .feedback-body{min-width:0}
+html[lang="ar"] .feedback-top{gap:10px;flex-wrap:wrap}
+html[lang="ar"] .analytics-card,html[lang="ar"] .feedback-card{background:var(--ar-sub)!important;padding:14px;box-shadow:none!important}
+html[lang="ar"] .analytics-head,.analytics-meta{gap:8px;flex-wrap:wrap}
+html[lang="ar"] .progress-track{background:var(--ar-border);height:10px}
+html[lang="ar"] .progress-fill{background:linear-gradient(90deg,#c8a572,#98723c)}
+html[lang="ar"] .danger-text{color:var(--ar-danger)}
+html[lang="ar"] .assessment-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+html[lang="ar"] .assessment-layout>.panel{margin:0;min-width:0}
+html[lang="ar"] .assessment-layout .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html[lang="ar"] .assessment-layout .table-wrap{max-width:100%;overflow-x:auto}
+html[lang="ar"] .compact-panel{width:55%;max-width:780px}
+html[lang="ar"] :is(.analytics-list,.feedback-list){gap:12px}
+html[lang="ar"] .review-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+html[lang="ar"] .inline-form{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+html[lang="ar"] .two-column{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[lang="ar"] .two-column>.panel:only-child{grid-column:1/-1}
+html[lang="ar"] .auth-main:not(.public-landing .auth-main){display:block;width:100%}
+html[lang="ar"] .auth-card{margin-block:20px;margin-inline:0 auto;width:min(460px,100%);padding:30px}
+html[lang="ar"] .auth-card h1{font-size:24px;color:var(--ar-text)}
+html[lang="ar"] .auth-card .brand{padding-bottom:18px}
+html[lang="ar"] .data-icon{color:var(--ar-accent);background:var(--ar-soft);border-color:var(--ar-border)}
+html[lang="ar"] .archive-search select{max-width:170px}
+html[lang="ar"] .timeline-marker{right:-6px;background:var(--ar-accent);border-color:var(--ar-card);box-shadow:0 0 0 3px var(--ar-soft)}
+html[lang="ar"] .timeline-item{border-color:var(--ar-border)}
+html[lang="ar"] .timeline-item:last-child{border-color:transparent}
+html[lang="ar"] .match-row span{color:var(--ar-accent)}
+html[lang="ar"] .flash.error{background:#f8e2e0;border:1px solid #e6b1ae;color:#842d31}
+html[lang="ar"] .flash{font-size:13px}
+html[lang="ar"] .file-picker{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;background:var(--ar-sub);color:var(--ar-muted);border:1px solid var(--ar-border);border-radius:9px;padding:7px;overflow:hidden;font-size:12px}
+html[lang="ar"] .file-picker input[type=file]{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer;z-index:2;padding:0}
+html[lang="ar"] .file-picker:focus-within{outline:2px solid var(--ar-accent);outline-offset:2px}
+html[lang="ar"] .file-picker-action{flex-shrink:0;background:var(--ar-soft);color:var(--ar-text);border-radius:6px;padding:5px 10px;font-weight:700}
+html[lang="ar"] .file-picker-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+html[lang="ar"] .upload-field .file-picker{grid-column:2;min-width:0}
+html[lang="ar"] .upload-field{grid-template-columns:30px minmax(0,1fr)}
+html[lang="ar"] .landing-footer{color:inherit}
+@media(min-width:651px) and (max-width:1100px){html[lang="ar"] .assessment-layout,html[lang="ar"] .two-column{grid-template-columns:1fr}html[lang="ar"] .compact-panel{width:100%;max-width:650px}}
+@media(max-width:650px){html[lang="ar"] .sidebar{width:100%;padding:12px;box-shadow:none;border:0;border-bottom:1px solid var(--ar-border)}html[lang="ar"] .sidebar .brand>span:last-child{font-size:12px}html[lang="ar"] .sidebar nav{display:flex;gap:6px}html[lang="ar"] .nav-link,html[lang="ar"] .nav-link:not(.active){font-size:12px;flex:none;padding:9px}html[lang="ar"] .nav-link span{width:auto}html[lang="ar"] .nav-link.active{box-shadow:inset 0 -3px var(--ar-accent)}html[lang="ar"] .topbar{padding:10px 12px;flex-wrap:wrap}html[lang="ar"] .mobile-logout{display:inline;color:var(--ar-accent);text-decoration:none;font-size:12px}html[lang="ar"] .page{padding:20px 12px}html[lang="ar"] .panel{padding:15px}html[lang="ar"] .stat-card{padding:12px}html[lang="ar"] .stat-card>strong{font-size:24px}html[lang="ar"] :is(.assessment-layout,.two-column,.review-form,.inline-form,.content-grid){grid-template-columns:1fr}html[lang="ar"] .compact-panel{width:100%}html[lang="ar"] .auth-card{padding:21px}html[lang="ar"] .assessment-layout .form-grid{gap:9px}html[lang="ar"] .tip-banner>a{margin-inline-start:0}}
+/* Align compact reading surfaces with the start of the active language. */
+html[lang="ar"] .compact-panel{margin-inline:0 auto}
+html[lang="ar"] .page:has(>.compact-panel)>.page-heading{width:55%;max-width:780px;margin-inline:0 auto}
+@media(min-width:651px) and (max-width:1100px){html[lang="ar"] .page:has(>.compact-panel)>.page-heading{width:100%;max-width:650px}}
+@media(max-width:650px){html[lang="ar"] .page:has(>.compact-panel)>.page-heading{width:100%}}

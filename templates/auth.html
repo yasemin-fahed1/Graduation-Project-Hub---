@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}{{ tr('Create account' if mode=='register' else 'Sign in') }} {{ tr("· Project Hub") }}{% endblock %}
+{% block content %}
+<div class="auth-card auth-card-centered {{ 'auth-card-register' if mode=='register' else 'auth-card-login' }}">
+  <a class="brand auth-brand" href="{{ url_for('dashboard') }}"><img class="brand-logo" src="{{ url_for('static',filename='img/project-hub-logo.png') }}" alt="{{ tr("Project Hub") }}"><span>{% if language=='ar' %}<b>{{ tr("Graduation Project Hub") }}</b>{% else %}{{ tr("PROJECT") }} <b>HUB</b>{% endif %}<small>{{ tr("ACADEMIC WORKSPACE") }}</small></span></a>
+  <div class="eyebrow">{{ tr('JOIN THE WORKSPACE' if mode=='register' else 'SECURE WORKSPACE ACCESS') }}</div>
+  <h1>{{ tr('Create your account' if mode=='register' else 'Welcome to Project Hub') }}</h1>
+  <p class="muted">{{ tr('Choose your account type. Admin and doctor accounts require an invitation code.' if mode=='register' else 'Sign in to continue to your graduation project workspace.') }}</p>
+  <form method="post" class="form"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    {% if mode=='register' %}<label>{{ tr("Full name") }}<input name="name" autocomplete="name" required></label>{% endif %}
+    <label>{{ tr("Email") }}<input type="email" name="email" autocomplete="email" required></label>
+    <label>{{ tr("Password") }}<input type="password" name="password" minlength="8" autocomplete="{{ 'new-password' if mode=='register' else 'current-password' }}" required></label>
+    <label>{{ tr("Account type") }}
+      <select name="role" required>
+        <option value="student">{{ tr("Student") }}</option><option value="doctor">{{ tr("Doctor") }}</option><option value="admin">{{ tr("Admin") }}</option>
+      </select>
+    </label>
+    {% if mode=='register' %}<label>{{ tr("Invitation code") }} <span class="muted">{{ tr("(required for Doctor/Admin)") }}</span><input type="password" name="invite_code" autocomplete="off" placeholder="{{ tr("Leave empty for student account") }}"></label>{% endif %}
+    <button class="button primary" type="submit">{{ tr('Create account' if mode=='register' else 'Sign in') }} {{ '←' if language=='ar' else '→' }}</button>
+  </form>
+  {% if mode=='register' %}<p class="auth-switch">{{ tr("Already registered?") }} <a href="{{ url_for('login') }}">{{ tr("Sign in") }}</a></p>{% else %}<p class="auth-switch">{{ tr("New here?") }} <a href="{{ url_for('register') }}">{{ tr("Create an account") }}</a></p>{% endif %}
+</div>
+{% endblock %}

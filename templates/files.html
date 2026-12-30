@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}{{ tr("Project Files") }}{% endblock %}
+{% block crumb %}{{ tr("Project Files") }}{% endblock %}
+{% macro project_input() %}
+<label>{{ tr("Project") }}<select name="project_id" required>{% for p in projects %}<option value="{{ p.id }}">{{ tr(p.title) }}</option>{% endfor %}</select></label>
+{% endmacro %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">{{ tr("DOCUMENT WORKSPACE") }}</div><h1>{{ tr("Project files") }}</h1><p>{{ tr("Upload and share project documents, presentations and source code.") }}</p></div></div>
+<section class="panel project-upload-panel">
+  <h2>{{ tr("Upload a file") }}</h2>
+  <form method="post" enctype="multipart/form-data" class="inline-form">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="upload_kind" value="file">
+    {{ project_input() }}
+    <label>{{ tr("Choose file") }}<input type="file" name="file" required></label>
+    <button class="button primary" type="submit">{{ tr("Upload File") }}</button>
+  </form>
+  <p class="muted">{{ tr("Maximum size: 25 MB. Allowed: PDF, Office documents, ZIP, source code and images.") }}</p>
+  <details class="project-folder-upload" id="folder-upload">
+    <summary>{{ tr("Upload Folder") }}</summary>
+    <p class="muted">{{ tr("Choose the entire project folder. Its files and nested paths will be saved together as a ZIP archive.") }}</p>
+    <form method="post" enctype="multipart/form-data" class="inline-form" data-folder-upload>
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="upload_kind" value="folder">
+      <input type="hidden" name="folder_manifest" value="">
+      {{ project_input() }}
+      <label>{{ tr("Choose folder") }}<input type="file" name="folder_files" webkitdirectory multiple required></label>
+      <button class="button primary" type="submit">{{ tr("Upload Folder") }}</button>
+      <p class="folder-selection muted" aria-live="polite"></p>
+    </form>
+    <p class="muted">{{ tr("Up to 900 files and 25 MB per upload, including the request overhead. Unsupported files or paths cause the entire upload to fail.") }}</p>
+    <form method="post" enctype="multipart/form-data" class="inline-form">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="upload_kind" value="folder_zip">
+      {{ project_input() }}
+      <label>{{ tr("Choose folder ZIP") }}<input type="file" name="file" accept=".zip,application/zip" required></label>
+      <button class="button primary" type="submit">{{ tr("Upload Folder ZIP") }}</button>
+    </form>
+    <p class="muted">{{ tr("If your device cannot select folders, or your project has empty subfolders, compress the folder as a ZIP first and use this option. ZIP contents are validated before saving.") }}</p>
+  </details>
+</section>
+<section class="panel"><h2>{{ tr("Uploaded files") }}</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>{{ tr("FILE") }}</th><th>{{ tr("TYPE") }}</th><th>{{ tr("PROJECT") }}</th><th>{{ tr("STUDENT") }}</th><th>{{ tr("UPLOADED BY") }}</th><th>{{ tr("DATE") }}</th><th></th></tr></thead>
+    <tbody>{% for f in files %}<tr>
+      <td><bdi dir="auto">{{ f.filename }}</bdi></td><td>{{ tr("Folder" if f.is_folder else "File") }}</td>
+      <td>{{ tr(f.project_title) }}</td><td>{{ f.student_name }}</td><td>{{ f.uploader }}</td>
+      <td><bdi dir="auto">{{ fmt_date(f.uploaded_at) }}</bdi></td>
+      <td><a class="text-link" href="{{ url_for('download_file',file_id=f.id) }}">{{ tr("Download ZIP ↓" if f.is_folder else "Download ↓") }}</a></td>
+    </tr>{% else %}<tr><td colspan="7" class="empty">{{ tr("No files uploaded.") }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}{{ tr("Similarity Check") }}{% endblock %}
+{% block crumb %}{{ tr("Similarity Check") }}{% endblock %}
+{% block content %}<div class="compact-workspace workspace-similarity">
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">{{ tr("PROJECT REPOSITORY") }}</div>
+    <h1>{{ tr("Project similarity analysis") }}</h1>
+    <p>{{ tr("Choose a saved project to compare it with other projects in the repository. The selected project is excluded from its own results.") }}</p>
+  </div>
+</div>
+<section class="panel">
+  <form method="post" class="form"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label for="project_id">{{ tr("Select project to check") }}
+      <select id="project_id" name="project_id" required>
+        <option value="">{{ tr("-- Choose a project --") }}</option>
+        {% for project in projects %}
+          <option value="{{ project.id }}" {% if selected_project_id|string == project.id|string %}selected{% endif %}>{{ tr(project.title) }} — {{ tr(project.category) }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button class="button primary" type="submit">{{ tr("Analyze similarity →") }}</button>
+  </form>
+
+  {% if message %}
+    <div class="assistant-result"><p>{{ tr(message) }}</p></div>
+  {% endif %}
+
+  {% if result is not none %}
+    <div class="assistant-result">
+      <h2>{{ tr("Closest project matches") }}</h2>
+      {% for item in result %}
+        <div class="match-row">
+          <b>{{ tr(item.title) }}</b>
+          <span>{{ item.score }}{{ tr("% similarity estimate ·") }} {{ tr(item.status) }}</span>
+        </div>
+      {% endfor %}
+      <p class="muted">{{ tr("The selected project is not included in its own comparison. Similarity percentages are algorithmic estimates, not a plagiarism verdict; a supervisor should review the project context and functionality.") }}</p>
+    </div>
+  {% endif %}
+</section>
+</div>
+{% endblock %}

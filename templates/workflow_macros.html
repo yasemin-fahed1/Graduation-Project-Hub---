@@ -1,0 +1,46 @@
+{% macro project_select(projects, selected=none, show_team=false) %}
+<label>{{ tr("Project") }}
+<select name="project_id" required data-project-select>
+<option value="">{{ tr("Choose a project") }}</option>
+{% for p in projects %}<option value="{{ p.id }}" {% if selected==p.id %}selected{% endif %} {% if show_team %}data-team="{{ p.team_names or tr('No linked student account') }}"{% endif %}>{{ tr(p.title) }}</option>{% endfor %}
+</select></label>
+{% endmacro %}
+{% macro status_badge(status) %}
+<span class="pill {{ status|lower|replace(' ','-') }}">{{ tr(status) }}</span>
+{% endmacro %}
+{% macro task_fields(projects, t=none) %}
+<div class="workflow-fields">
+<label>{{ tr("Task title") }}<input name="title" value="{{ t.title if t else '' }}" maxlength="250" required></label>
+{{ project_select(projects,t.project_id if t else none) }}
+<label class="wide-field">{{ tr("Task description") }}<textarea name="description" rows="4" maxlength="10000" placeholder="{{ tr('Explain what the student must deliver.') }}" required>{{ t.description if t else '' }}</textarea></label>
+<label>{{ tr("Assignee") }}<select name="assignee_id" data-assignee-select><option value="">{{ tr("Whole project team") }}</option>
+{% for p in projects %}{% for m in p.members %}<option value="{{ m.id }}" data-project="{{ p.id }}" {% if t and t.project_id==p.id and t.assignee_id==m.id %}selected{% endif %}>{{ m.name }} — {{ tr(p.title) }}</option>{% endfor %}{% endfor %}
+</select></label>
+{% if t and t.assignee and not t.assignee_id %}<label><input type="checkbox" name="assignee" value="{{ t.assignee }}" checked> {{ tr("Keep legacy assignment") }}: {{ t.assignee }}</label>{% endif %}
+<label>{{ tr("Received date") }}<input type="date" name="received_date" value="{{ t.received_date if t else '' }}" required></label>
+<label>{{ tr("Due date") }}<input type="date" name="due_date" value="{{ t.due_date if t else '' }}" required></label>
+</div>
+{% endmacro %}
+{% macro phase_fields(projects,m=none) %}
+<div class="workflow-fields">
+<label>{{ tr("Milestone") }}<input name="title" value="{{ m.title if m else '' }}" required></label>
+{{ project_select(projects,m.project_id if m else none) }}
+<label class="wide-field">{{ tr("Milestone description") }}<textarea name="description" rows="3" required>{{ m.description if m else '' }}</textarea></label>
+<label>{{ tr("Start date") }}<input type="date" name="start_date" value="{{ m.start_date if m else '' }}" required></label>
+<label>{{ tr("End date") }}<input type="date" name="end_date" value="{{ m.end_date if m else '' }}" required></label>
+<label>{{ tr("Status") }}<select name="status">{% for status in phase_states %}<option value="{{ status }}" {% if m and m.display_status==status %}selected{% endif %}>{{ tr(status) }}</option>{% endfor %}</select></label>
+<label>{{ tr("Progress (%)") }}<input type="number" name="progress" min="0" max="100" step="1" value="{{ m.progress if m and m.progress is not none else 0 }}" required></label>
+</div>
+{% endmacro %}
+{% macro note_fields(projects,c=none) %}
+<div class="workflow-fields">
+{{ project_select(projects,c.project_id if c else none,true) }}
+<div class="team-context"><span class="muted">{{ tr("Student or team") }}</span><strong data-team-display>{{ tr("Choose a project") }}</strong></div>
+<label>{{ tr("Note title") }}<input name="title" value="{{ c.title if c else '' }}" maxlength="250" required></label>
+<label>{{ tr("Note type") }}<select name="note_type">{% for typ in note_types %}<option value="{{ typ }}" {% if c and c.note_type==typ %}selected{% endif %}>{{ tr(typ) }}</option>{% endfor %}</select></label>
+<label class="wide-field">{{ tr("Note text") }}<textarea name="body" rows="4" maxlength="10000" required>{{ c.body if c else '' }}</textarea></label>
+</div>
+{% endmacro %}
+{% macro remove_form(endpoint, id_key, value) %}
+<form method="post" action="{{ url_for(endpoint, **{id_key:value}) }}" data-confirm="{{ tr('Delete this record?') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="button danger" type="submit">{{ tr('Delete') }}</button></form>
+{% endmacro %}

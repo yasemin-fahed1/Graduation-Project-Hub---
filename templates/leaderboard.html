@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ tr("Leaderboard") }}{% endblock %}
+{% block crumb %}{{ tr("Leaderboard") }}{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">{{ tr("TOP RATED PROJECTS") }}</div><h1>{{ tr("Project Leaderboard") }}</h1><p>{{ tr("The top 10 projects ranked by the average of doctors’ total scores.") }}</p></div></div>
+<section class="panel leaderboard-panel">
+  {% if projects %}
+  <ol class="leaderboard-list" tabindex="0" aria-label="{{ tr('Project Leaderboard') }}">
+    {% for p in projects %}
+    <li class="record-card leaderboard-card">
+      <div class="leaderboard-rank"><span>{{ tr('Rank') }}</span><strong><bdi>#{{ loop.index }}</bdi></strong></div>
+      <h3>{{ tr(p.title) }}</h3>
+      <dl class="leaderboard-details">
+        <div><dt>{{ tr("STUDENT") }}</dt><dd>{{ p.student_name }}</dd></div>
+        <div><dt>{{ tr("CATEGORY") }}</dt><dd>{{ tr(p.category) }}</dd></div>
+        <div><dt>{{ tr("AVERAGE SCORE") }}</dt><dd class="leaderboard-score"><bdi>{{ p.average_score }}/100</bdi></dd></div>
+        <div><dt>{{ tr("RATINGS") }}</dt><dd>{{ p.rating_count }}</dd></div>
+      </dl>
+      <form method="post" action="{{ url_for('toggle_favorite',project_id=p.id) }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="button small" type="submit">{{ tr("♡ Save") }}</button></form>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}<div class="empty">{{ tr("No rated projects yet.") }}</div>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% from 'workflow_macros.html' import phase_fields,status_badge,remove_form with context %}
+{% block title %}{{ tr("Timeline") }}{% endblock %}{% block crumb %}{{ tr("Timeline") }}{% endblock %}
+{% block content %}<div class="compact-workspace workspace-timeline">
+<div class="page-heading"><div><h1>{{ tr("Project timeline") }}</h1><p>{{ tr("Organize milestones from planning to delivery.") }}</p></div></div>
+{% if user.role in ('admin','doctor') %}<section class="panel"><details class="create-record" {% if not milestones %}open{% endif %}><summary>{{ tr("＋ Add milestone") }}</summary>{% if projects %}<form method="post" class="form"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">{{ phase_fields(projects) }}<div><button class="button primary">{{ tr("＋ Add milestone") }}</button></div></form>{% else %}<p class="empty">{{ tr("No eligible projects. Assign a supervisor first.") }}</p>{% endif %}</details></section>{% endif %}
+<section class="panel"><div class="panel-heading"><h2>{{ tr("Milestones") }}</h2><span class="count-badge">{{ milestones|length }}</span></div>
+{% for p in projects %}{% set phases=milestones|selectattr('project_id','equalto',p.id)|list %}{% if phases %}<section class="project-timeline"><h3>{{ tr(p.title) }}</h3><div class="timeline">{% for m in phases %}
+<article class="timeline-item"><div class="timeline-marker {{ m.display_status|lower|replace(' ','-') }}"></div><div class="timeline-content record-card"><div class="record-head"><div><div class="timeline-date">{{ fmt_date(m.start_date) }} — {{ fmt_date(m.end_date) }}</div><h3>{{ tr(m.title) }}</h3></div>{{ status_badge(m.display_status) }}</div><p class="record-description">{{ m.description or tr('No description recorded') }}</p>
+{% if m.progress is not none %}<div class="progress-label"><span>{{ tr('Progress') }}</span><b>{{ m.progress }}%</b></div><progress value="{{ m.progress }}" max="100" aria-label="{{ tr('Progress') }}">{{ m.progress }}%</progress>{% else %}<p class="muted">{{ tr('Progress not recorded') }}</p>{% endif %}
+{% if user.role in ('admin','doctor') %}<details class="edit-record"><summary>{{ tr("Edit milestone") }}</summary><form method="post" action="{{ url_for('edit_milestone',milestone_id=m.id) }}" class="form"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">{{ phase_fields(projects,m) }}<button class="button primary">{{ tr("Save changes") }}</button></form>{{ remove_form('delete_milestone','milestone_id',m.id) }}</details>{% endif %}
+</div></article>{% endfor %}</div></section>{% endif %}{% endfor %}{% if not milestones %}<div class="empty">{{ tr("No milestones yet.") }}</div>{% endif %}</section>
+</div>
+{% endblock %}

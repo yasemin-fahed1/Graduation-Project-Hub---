@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}{{ tr('Kora, Your AI Assistant') }}{% endblock %}
+{% block crumb %}{{ tr('Kora, Your AI Assistant') }}{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><div class="eyebrow">Ollama · Llama 3.2</div><h1>{{ tr('Kora, Your AI Assistant') }}</h1>
+    <p>{{ tr('Your local academic and programming companion.') }}</p></div>
+</div>
+<div class="ai-chat-layout">
+  <aside class="panel ai-history">
+    <form method="post" action="{{ url_for('ai_assistant_new') }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <button class="button block" type="submit">{{ tr('New conversation') }} +</button>
+    </form>
+    <h3>{{ tr('Previous conversations') }}</h3>
+    {% for c in conversations %}
+      <a class="ai-history-link {{ 'selected' if conversation and c.id==conversation.id else '' }}" href="{{ url_for('ai_assistant',conversation_id=c.id) }}" dir="auto" {% if conversation and c.id==conversation.id %}aria-current="page"{% endif %}>{{ tr('New conversation') if c.title=='New conversation' else c.title }}</a>
+    {% else %}<p class="muted">{{ tr('No conversations yet.') }}</p>{% endfor %}
+  </aside>
+  <section class="panel ai-chat-panel" data-conversation="{{ conversation.id if conversation else '' }}">
+    <div class="ai-chat-head">
+      <div><h2 id="aiTitle" dir="auto">{{ (tr('New conversation') if conversation.title=='New conversation' else conversation.title) if conversation else tr('Start a new conversation') }}</h2>
+        <p>{{ tr('Local Ollama AI. Your messages are processed on this computer.') }}</p></div>
+      <span class="pill" dir="ltr">Llama 3.2</span>
+    </div>
+    <div class="ai-messages" id="aiMessages" role="log" aria-label="{{ tr('Conversation messages') }}" aria-live="off">
+      {% for m in messages %}
+        <div class="ai-message {{ m.role }}"><b>{{ tr('You') if m.role=='user' else tr('Kora') }}</b><div class="ai-message-content" dir="auto">{{ m.content }}</div></div>
+      {% else %}
+        <div class="ai-empty">{{ tr('Welcome to Kora! Ask about graduation projects, programming, databases or debugging.') }}</div>
+      {% endfor %}
+    </div>
+    <div class="ai-wait" id="aiWait" role="status" hidden><span class="ai-spinner" aria-hidden="true"></span><span id="aiWaitText"></span></div>
+    {% if conversation %}
+    <form class="ai-send-form" id="aiSendForm" action="{{ url_for('ai_assistant_send',conversation_id=conversation.id) }}" method="post">
+      <input type="hidden" id="aiCsrf" value="{{ csrf_token() }}">
+      <textarea id="aiMessage" maxlength="12000" placeholder="{{ tr('Write your message here…') }}" aria-label="{{ tr('Message') }}" required dir="auto"></textarea>
+      <button class="button primary" type="submit">{{ tr('Send message') }}</button>
+    </form>
+    {% else %}<p class="muted">{{ tr('Create a new conversation to begin chatting.') }}</p>{% endif %}
+    <div class="ai-status" id="aiStatus" role="status" aria-live="polite"></div>
+  </section>
+</div>
+<script id="aiStrings" type="application/json">{{ {
+  'you':tr('You'), 'kora':tr('Kora'), 'thinking':tr('Kora is thinking…'), 'writing':tr('Kora is writing…'),
+  'connection':tr('Connection interrupted. Reopen the conversation to check saved messages before retrying.'),
+  'partial':tr('Incomplete response on screen. Reopen the conversation to check saved messages.'), 'session':tr('Your session has expired. Sign in again.'),
+  'request':tr('Request failed. Reopen the conversation and try again.'),
+  'limit':tr('Response length limit reached. Ask Kora to continue if needed.')
+}|tojson }}</script>
+<script defer src="{{ url_for('static',filename='js/kora.js') }}"></script>
+{% endblock %}
